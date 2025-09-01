@@ -1,0 +1,274 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+}
+
+/* --- LAYOUT --- */
+.layout {
+  display: grid;
+  grid-template-areas: 
+  "sidebar" "header" 
+  "content" "paginacion" 
+  "sidebar-footer";
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto auto;
+  min-height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  grid-area: sidebar;
+  background: #1f579c;
+  color: white;
+  display: flex;
+  flex-direction: row;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.sidebar i {
+  padding: 0 4px;
+  font-size: 20px;
+}
+
+.sidebar h2 {
+  font-size: 16px;
+  margin: 0;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+  font-size: 14px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 0 40px;
+  padding: 0;
+}
+
+.sidebar ul li a {
+  display: block;
+  padding: 6px 8px;
+  text-decoration: none;
+  color: white;
+}
+
+/* --- Sidebar footer --- */
+.sidebar-footer {
+  grid-area: sidebar-footer;
+  text-align: center;
+  background-color: #0f2f6d;
+  padding: 20px;
+  color: white;
+}
+
+.sidebar-footer .social a {
+  color: white;
+  margin: 0 5px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.sidebar-footer p {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* --- Header --- */
+.header {
+  grid-area: header;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  background: #e1e2e1;
+  border-bottom: 1px solid #ddd;
+}
+
+.header label {
+  margin-bottom: 7px;
+}
+
+.header select {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+  max-width: 92%;
+  padding: 6px 10px;
+}
+
+/* --- Content --- */
+.content {
+  grid-area: content;
+  padding: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.card p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.card button {
+  background: #1f579c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #0f2f6d;
+}
+
+/* --- Paginacion --- */
+.paginacion {
+  grid-area: paginacion;
+  padding: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.paginacion a {
+
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  background: white;
+  color: #5293fd;
+  text-decoration: none;
+  border-radius: 2px;
+  font-size: 14px;
+}
+
+.paginacion a:hover {
+  background: #0056b3;
+  color: white;
+}
+
+.menu-toggle {
+  display: none; 
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .sidebar ul {
+    display: none; /* oculto menú */
+  }
+
+  .menu-toggle {
+    display: block;       /* muestro ícono */
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 19rem;       /* alineado izquierda */
+  }
+
+  .sidebar {
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .grid {
+    grid-template-columns: 1fr; /* mantiene cards en columna */
+  }
+}
+
+/* Pantallas grandes en adelante */
+@media (min-width: 577px) {
+  .layout {
+    grid-template-areas: 
+    "sidebar header" 
+    "sidebar content" 
+    "sidebar paginacion" 
+    "sidebar-footer paginacion";
+    grid-template-columns: 240px 1fr;
+  }
+
+  .header select {
+    max-width: 96%;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .sidebar {
+    grid-area: sidebar;
+    background: #1f579c;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+  }
+
+  .sidebar h2 {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .sidebar i {
+    flex-direction: column;
+    font-size: 20px;
+  }
+
+  .sidebar h2 {
+    width: 100%;
+    display: flex;
+    align-items: start;
+    justify-content: space-evenly;
+    gap: 6px;
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .sidebar ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    font-size: 16px;
+    margin-top: 3rem;
+    padding: 0;
+  }
+
+  .menu-toggle {
+  display: none; 
+  }
+
+}
